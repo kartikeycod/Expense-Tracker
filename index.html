@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="shortcut icon" href="download.png" type="image/x-icon">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Expense Tracker</h1>
+      <p id="currentDate"></p>
+      <nav>
+        <button onclick="showSection('add')">Add Expense</button>
+        <button onclick="showSection('dashboard')">Dashboard</button>
+        <button onclick="showSection('history')">History</button>
+      </nav>
+    </header>
+
+    <!-- Add Expense Section -->
+    <section id="add" class="active">
+      <h2>Add Expense</h2>
+      <form id="expenseForm">
+        <label>Amount:</label>
+        <input type="number" id="amount" required />
+        <label>Purpose:</label>
+        <input type="text" id="purpose" required />
+        <label>Payee (optional):</label>
+        <input type="text" id="payee" placeholder="e.g. Amazon" />
+        <button type="submit">Save</button>
+      </form>
+      <p id="statusMsg" style="color:yellow;"></p>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard">
+      <h2>Dashboard</h2>
+      <div class="cards">
+        <div class="card">Daily: <span id="dailyTotal">0</span></div>
+        <div class="card">Monthly: <span id="monthlyTotal">0</span></div>
+        <div class="card">Yearly: <span id="yearlyTotal">0</span></div>
+      </div>
+    </section>
+
+    <!-- History Section -->
+    <section id="history">
+      <h2>History</h2>
+
+      <div class="filters">
+        <label>Filter:</label>
+        <select id="filterSelect">
+          <option value="all">All</option>
+          <option value="thisMonth">This Month</option>
+          <option value="thisYear">This Year</option>
+          <option value="custom">Custom</option>
+        </select>
+        <input type="month" id="customMonth" style="display:none;" />
+        <input type="number" id="customYear" placeholder="Year" style="display:none;" />
+        <button id="applyFilterBtn">Apply</button>
+      </div>
+
+      <div id="historyContainer"></div>
+    </section>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
